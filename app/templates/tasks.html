@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="layout-grid">
+    <div class="card content-card">
+        <p class="eyebrow">To-do List</p>
+        <h1>Список завдань</h1>
+        <p class="subtle">Неавторизовані користувачі можуть лише переглядати задачі. Для додавання, редагування та видалення потрібно увійти в систему.</p>
+        <div class="task-stack">
+            {% for task in tasks %}
+                <article class="task-card">
+                    <div>
+                        <h3>{{ task.title }}</h3>
+                        <p>{{ task.description }}</p>
+                    </div>
+                    <div class="task-actions">
+                        {% if current_user.is_authenticated %}
+                            <a class="button secondary compact" href="{{ url_for('edit_task', task_id=task.id) }}">Редагувати</a>
+                            <form action="{{ url_for('delete_task', task_id=task.id) }}" method="post">
+                                <button class="button danger compact" type="submit">Видалити</button>
+                            </form>
+                        {% endif %}
+                    </div>
+                </article>
+            {% else %}
+                <div class="result-box">Завдань поки немає.</div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <div class="card content-card narrow-card">
+        <p class="eyebrow">CRUD</p>
+        <h2>Нове завдання</h2>
+        {% if current_user.is_authenticated %}
+            <form class="stack-form" method="post">
+                <label for="title">Назва</label>
+                <input id="title" name="title" type="text" required>
+                <label for="description">Опис</label>
+                <textarea id="description" name="description" rows="5" required></textarea>
+                <button class="button primary" type="submit">Додати завдання</button>
+            </form>
+        {% else %}
+            <div class="result-box">Увійдіть або зареєструйтесь, щоб керувати завданнями.</div>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

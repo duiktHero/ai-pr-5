@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="hero-grid">
+    <div class="card hero-card">
+        <p class="eyebrow">Web App</p>
+        <h1>Індивідуальний підбір відеокамери</h1>
+        <p class="lead">Цей веб-додаток працює разом із Telegram-ботом і закриває всі пункти практичної роботи: сторінки, форми, завдання, авторизацію та REST API.</p>
+        <div class="cta-row">
+            <a class="button primary" href="{{ url_for('tasks') }}">Перейти до завдань</a>
+            <a class="button secondary" href="{{ url_for('about') }}">Детальніше</a>
+        </div>
+    </div>
+    <div class="card highlight-card">
+        <p class="eyebrow">Інтеграція</p>
+        <ul class="feature-list">
+            <li>Telegram-бот Aiogram 3 для підбору відеокамер</li>
+            <li>SQLite для користувачів, замовлень і to-do списку</li>
+            <li>REST API для CRUD-операцій з завданнями</li>
+            <li>Локальна адреса запуску: {{ web_url }}</li>
+        </ul>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="card content-card narrow-card">
+    <p class="eyebrow">Редагування</p>
+    <h1>Оновлення завдання</h1>
+    <form class="stack-form" method="post">
+        <label for="title">Назва</label>
+        <input id="title" name="title" type="text" value="{{ task.title }}" required>
+        <label for="description">Опис</label>
+        <textarea id="description" name="description" rows="6" required>{{ task.description }}</textarea>
+        <button class="button primary" type="submit">Зберегти зміни</button>
+    </form>
+</section>
+{% endblock %}

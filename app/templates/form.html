@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="card content-card narrow-card">
+    <p class="eyebrow">Форма</p>
+    <h1>Привітання користувача</h1>
+    <form class="stack-form" method="post">
+        <label for="name">Ваше ім'я</label>
+        <input id="name" name="name" type="text" placeholder="Введіть ім'я" required>
+        <button class="button primary" type="submit">Надіслати</button>
+    </form>
+    {% if greeting %}
+        <div class="result-box">{{ greeting }}</div>
+    {% endif %}
+</section>
+{% endblock %}

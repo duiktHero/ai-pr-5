@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="card content-card narrow-card">
+    <p class="eyebrow">Login</p>
+    <h1>Вхід у систему</h1>
+    <form class="stack-form" method="post">
+        <label for="username">Логін</label>
+        <input id="username" name="username" type="text" required>
+        <label for="password">Пароль</label>
+        <input id="password" name="password" type="password" required>
+        <button class="button primary" type="submit">Увійти</button>
+    </form>
+</section>
+{% endblock %}
